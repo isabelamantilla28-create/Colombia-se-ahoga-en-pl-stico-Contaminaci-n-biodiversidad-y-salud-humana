@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colombia se ahoga en plástico — Valentina Mantilla Parra</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --az1:#020f1e;--az2:#041628;--az3:#062444;--az4:#0b4a7a;
+  --az5:#1a7abf;--az6:#29a8e0;--cian:#00d4ff;
+  --acento:#1a7abf;--acento2:#29a8e0;--acento3:#7dd3f8;
+  --grad:linear-gradient(135deg,#00d4ff,#1a7abf);
+  --bl:#fff;--bl70:rgba(255,255,255,.7);--bl40:rgba(255,255,255,.4);
+  --cian12:rgba(0,212,255,.1);--cian25:rgba(0,212,255,.22);
+  --ac12:rgba(26,122,191,.15);--ac25:rgba(26,122,191,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--az1);color:var(--bl);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;background:rgba(2,15,30,.94);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,212,255,.12);}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:.66rem;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;letter-spacing:3px;text-transform:uppercase;}
+.nav-links{display:flex;list-style:none;}
+.nav-links a{display:block;height:60px;line-height:60px;padding:0 1rem;
+  font-size:.68rem;font-weight:500;color:var(--bl70);text-decoration:none;
+  letter-spacing:1px;text-transform:uppercase;transition:all .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--cian);}
+
+/* HERO */
+#portada{min-height:100vh;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 90% 70% at 20% 55%,#082c50 0%,var(--az1) 60%),
+             radial-gradient(ellipse 50% 50% at 80% 20%,rgba(124,58,237,.12) 0%,transparent 70%);}
+.hero-particles{position:absolute;inset:0;pointer-events:none;}
+.pt{position:absolute;animation:ptanim linear infinite;opacity:0;}
+@keyframes ptanim{
+  0%{transform:translateY(110vh) rotate(0) scale(.4);opacity:0;}
+  6%{opacity:var(--o);}88%{opacity:var(--o);}
+  100%{transform:translateY(-80px) rotate(600deg) scale(1.1);opacity:0;}}
+.hero-inner{position:relative;z-index:4;max-width:1200px;margin:0 auto;
+  padding:7rem 5rem 5rem;display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center;}
+
+/* Línea decorativa izquierda */
+.hero-line{position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(to bottom,transparent,var(--cian),var(--acento),transparent);}
+
+.h-tag{display:inline-flex;align-items:center;gap:.6rem;padding:.32rem .9rem;
+  margin-bottom:1.6rem;background:var(--cian12);border:1px solid var(--cian25);
+  border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:.6rem;
+  color:var(--cian);letter-spacing:3px;text-transform:uppercase;}
+.h-tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--cian);
+  animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.1;}}
+
+.h-title{font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,5.5vw,5.8rem);font-weight:700;line-height:.95;margin-bottom:1rem;}
+.h-title em{
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;font-style:normal;}
+.h-sub{font-size:.95rem;font-weight:600;color:var(--cian);letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:1.8rem;}
+.h-intro{font-size:.88rem;color:var(--bl70);line-height:1.85;
+  border-left:2px solid var(--cian25);padding-left:1.1rem;
+  margin-bottom:2.2rem;font-style:italic;max-width:500px;}
+
+/* ficha */
+.ficha{background:rgba(255,255,255,.03);border:1px solid rgba(124,58,237,.2);
+  padding:1.3rem 1.5rem;margin-bottom:2.2rem;position:relative;overflow:hidden;}
+.ficha::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--grad);}
+.frow{display:grid;grid-template-columns:80px 1fr;gap:.4rem;
+  margin-bottom:.42rem;font-size:.78rem;align-items:start;}
+.frow:last-child{margin-bottom:0;}
+.fk{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--acento3);
+  letter-spacing:1px;text-transform:uppercase;padding-top:.05rem;}
+.fv{color:var(--bl70);line-height:1.4;}
+
+/* ctas */
+.ctas{display:flex;flex-wrap:wrap;gap:.72rem;}
+.cta{display:inline-flex;align-items:center;gap:.5rem;padding:.76rem 1.5rem;
+  font-family:'Outfit',sans-serif;font-size:.7rem;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;
+  transition:all .22s;cursor:pointer;border:none;}
+.cta-p{background:var(--cian);color:var(--az1);}
+.cta-p:hover{background:#fff;transform:translateY(-2px);}
+.cta-ac{background:var(--acento);color:#fff;}
+.cta-ac:hover{background:var(--acento2);transform:translateY(-2px);}
+.cta-o{background:transparent;color:var(--bl70);border:1px solid rgba(255,255,255,.18);}
+.cta-o:hover{background:rgba(255,255,255,.07);transform:translateY(-2px);}
+
+/* stats */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:1.5rem;}
+.sc{padding:1.3rem;transition:all .3s;position:relative;overflow:hidden;
+  background:rgba(255,255,255,.04);border:1px solid rgba(0,212,255,.12);}
+.sc:nth-child(odd){border-color:rgba(0,212,255,.15);}
+.sc:nth-child(even){border-color:rgba(124,58,237,.2);background:rgba(124,58,237,.05);}
+.sc:hover{transform:translateY(-3px);}
+.sn{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;
+  color:var(--cian);line-height:1;margin-bottom:.38rem;}
+.sc:nth-child(even) .sn{color:var(--acento3);}
+.sl{font-size:.66rem;color:var(--bl40);text-transform:uppercase;letter-spacing:1.5px;line-height:1.4;}
+.ss{font-family:'JetBrains Mono',monospace;font-size:.54rem;color:rgba(0,212,255,.38);margin-top:.4rem;}
+
+/* waves hero */
+.hero-waves{position:absolute;bottom:0;left:0;right:0;pointer-events:none;}
+
+/* SECTION BAR */
+.sbar{display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 5rem;background:rgba(11,74,122,.18);
+  border-top:1px solid rgba(0,212,255,.15);border-bottom:1px solid rgba(0,212,255,.08);}
+.sbar-num{font-family:'JetBrains Mono',monospace;font-size:.6rem;
+  color:var(--cian);letter-spacing:3px;text-transform:uppercase;}
+.sbar-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;
+  font-weight:600;font-style:italic;color:var(--bl);}
+
+/* WRAP */
+.swrap{padding:4.5rem 5rem 3rem;max-width:1200px;margin:0 auto;}
+
+/* intro */
+.sint{text-align:center;max-width:800px;margin:0 auto 3.5rem;}
+.stag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.6rem;
+  color:#fff;background:var(--grad);padding:.28rem .85rem;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:1.1rem;}
+.stitle{font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.9rem,3.8vw,3rem);font-weight:700;line-height:1.1;margin-bottom:.7rem;}
+.ssub{font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+  font-style:italic;color:var(--az6);margin-bottom:.9rem;}
+.sdesc{font-size:.9rem;color:var(--bl70);line-height:1.82;}
+
+/* DATA CARDS */
+.dcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));
+  gap:.85rem;margin:2rem 0;}
+.dc{padding:1.35rem;text-align:center;transition:all .3s;
+  background:rgba(255,255,255,.04);border:1px solid rgba(0,212,255,.12);}
+.dc:nth-child(even){border-color:rgba(124,58,237,.2);background:rgba(124,58,237,.05);}
+.dc:hover{transform:translateY(-3px);}
+.dcn{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;
+  color:var(--cian);line-height:1;margin-bottom:.42rem;}
+.dc:nth-child(even) .dcn{color:var(--acento3);}
+.dcl{font-size:.74rem;color:var(--bl70);line-height:1.5;margin-bottom:.32rem;}
+.dcs{font-family:'JetBrains Mono',monospace;font-size:.54rem;color:rgba(0,212,255,.38);}
+
+/* VIDEO — vertical */
+.vc{border:1px solid rgba(0,212,255,.2);overflow:hidden;background:#000;
+  margin-bottom:1.4rem;display:flex;justify-content:center;}
+.vc video{display:block;max-height:620px;width:auto;max-width:100%;}
+.vbar{background:rgba(0,0,0,.75);padding:.7rem 1.1rem;
+  display:flex;align-items:center;gap:.7rem;
+  border-top:1px solid rgba(0,212,255,.13);}
+.vbadge{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:#fff;
+  background:var(--grad);padding:.18rem .55rem;letter-spacing:1px;text-transform:uppercase;}
+.vtitle{font-size:.8rem;color:var(--bl70);}
+
+/* INFOGRAFÍA */
+.infow{border:1px solid rgba(0,212,255,.18);overflow:hidden;background:#000;margin-bottom:1.4rem;}
+.infow img{width:100%;display:block;}
+.infocap{background:rgba(4,22,40,.92);padding:.68rem 1.1rem;
+  display:flex;align-items:center;gap:.7rem;border-top:1px solid rgba(0,212,255,.12);}
+.infotag{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#fff;
+  background:var(--grad);padding:.18rem .52rem;letter-spacing:1px;
+  text-transform:uppercase;white-space:nowrap;flex-shrink:0;}
+.infodesc{font-size:.77rem;color:var(--bl70);}
+
+/* PODCAST */
+.pod-wrap{background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(4,22,40,.85));
+  border:1px solid rgba(124,58,237,.25);padding:2.5rem;
+  text-align:center;position:relative;overflow:hidden;margin:1.5rem 0;}
+.pod-wrap::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(124,58,237,.07) 0%,transparent 70%);}
+.pod-waves{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:1.3rem;height:44px;}
+.pb{width:3px;border-radius:2px;opacity:.8;animation:wa 1.2s ease-in-out infinite;}
+.pb:nth-child(odd){background:var(--cian);}
+.pb:nth-child(even){background:var(--acento3);}
+.pb:nth-child(1){height:40%;}.pb:nth-child(2){height:65%;animation-delay:.1s;}
+.pb:nth-child(3){height:90%;animation-delay:.2s;}.pb:nth-child(4){height:70%;animation-delay:.3s;}
+.pb:nth-child(5){height:100%;animation-delay:.4s;}.pb:nth-child(6){height:80%;animation-delay:.3s;}
+.pb:nth-child(7){height:55%;animation-delay:.2s;}.pb:nth-child(8){height:75%;animation-delay:.1s;}
+@keyframes wa{0%,100%{transform:scaleY(.42);}50%{transform:scaleY(1);}}
+.pod-ep{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--acento3);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:.65rem;position:relative;z-index:1;}
+.pod-title{font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:600;margin-bottom:.4rem;position:relative;z-index:1;}
+.pod-subtitle{font-size:.85rem;font-style:italic;color:var(--bl70);margin-bottom:1.3rem;position:relative;z-index:1;}
+.pod-ph{font-size:.7rem;color:rgba(124,58,237,.6);
+  border:1px dashed rgba(124,58,237,.35);padding:.5rem 1rem;
+  display:inline-block;font-family:'JetBrains Mono',monospace;letter-spacing:1px;position:relative;z-index:1;}
+
+/* CRÓNICA layout */
+.cronica-layout{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;margin:2rem 0;}
+.cr-texto h3{font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;color:var(--cian);margin-bottom:.85rem;}
+.cr-texto p{font-size:.87rem;color:var(--bl70);line-height:1.82;margin-bottom:.82rem;}
+
+/* MAPA layout */
+.mapa-layout{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;margin:2rem 0;}
+.mapa-texto h3{font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:600;color:var(--cian);margin-bottom:.85rem;}
+.mapa-texto p{font-size:.85rem;color:var(--bl70);line-height:1.8;margin-bottom:.7rem;}
+.mapa-dato{background:rgba(255,255,255,.04);border-left:2px solid var(--cian);
+  padding:.72rem .95rem;margin:.5rem 0;font-size:.8rem;color:var(--bl70);}
+.mapa-dato strong{color:var(--cian);}
+.mapa-dato.ac{border-left-color:var(--acento3);}
+.mapa-dato.ac strong{color:var(--acento3);}
+
+/* INFORME COMPLETO */
+#informe{background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(2,15,30,.9));
+  border-top:1px solid rgba(124,58,237,.2);border-bottom:1px solid rgba(124,58,237,.2);
+  padding:4rem 5rem;}
+.informe-inner{max-width:1000px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.informe-left h2{font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:700;line-height:1.1;margin-bottom:1rem;}
+.informe-left h2 em{background:var(--grad);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;font-style:normal;}
+.informe-left p{font-size:.9rem;color:var(--bl70);line-height:1.8;margin-bottom:1.8rem;}
+.informe-meta{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.8rem;}
+.im-row{display:flex;gap:.8rem;align-items:baseline;font-size:.8rem;}
+.im-k{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--acento3);
+  letter-spacing:1px;text-transform:uppercase;min-width:80px;}
+.im-v{color:var(--bl70);}
+.informe-cta{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.8rem;
+  background:var(--grad);color:#fff;font-size:.75rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:all .25s;}
+.informe-cta:hover{opacity:.88;transform:translateY(-2px);}
+.informe-cover{background:linear-gradient(145deg,#0b4a7a,var(--acento));
+  padding:2.5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem;
+  border:1px solid rgba(124,58,237,.3);}
+.ic-logo{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--cian);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:.5rem;}
+.ic-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;line-height:1.2;}
+.ic-sub{font-size:.78rem;color:rgba(255,255,255,.7);font-style:italic;}
+.ic-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  padding:.4rem .9rem;font-family:'JetBrains Mono',monospace;
+  font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7);}
+
+/* AUTORA */
+#autor{background:rgba(6,36,68,.3);border-top:1px solid rgba(0,212,255,.1);padding:5rem;}
+.autor-grid{max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:320px 1fr;gap:5rem;align-items:center;}
+.autor-foto-wrap{position:relative;}
+.autor-foto{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;
+  display:block;filter:grayscale(10%) contrast(1.05);}
+.autor-foto-frame{position:absolute;inset:0;
+  border:1px solid rgba(0,212,255,.25);pointer-events:none;}
+.autor-foto-frame::before{content:'';position:absolute;top:-6px;left:-6px;
+  width:40px;height:40px;border-top:2px solid var(--cian);border-left:2px solid var(--cian);}
+.autor-foto-frame::after{content:'';position:absolute;bottom:-6px;right:-6px;
+  width:40px;height:40px;border-bottom:2px solid var(--acento3);border-right:2px solid var(--acento3);}
+.autor-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;
+  color:var(--cian);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.3rem;}
+.autor-name{font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:700;line-height:1.02;margin-bottom:1.4rem;}
+.autor-bio{font-size:.92rem;color:var(--bl70);line-height:1.85;
+  margin-bottom:.9rem;max-width:560px;}
+.autor-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0;}
+.tag{padding:.3rem .8rem;font-size:.7rem;font-weight:500;
+  border:1px solid rgba(255,255,255,.15);color:var(--bl70);border-radius:100px;}
+.tag.c{border-color:var(--cian25);color:var(--cian);}
+.tag.p{border-color:rgba(124,58,237,.3);color:var(--acento3);}
+
+/* FUENTES */
+.fsrc{background:rgba(11,74,122,.12);border:1px solid rgba(0,212,255,.1);
+  border-left:2px solid var(--cian);padding:1.6rem 2rem;margin-top:2rem;}
+.fsrc-title{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--cian);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;}
+.fsrc ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.fsrc li{font-size:.78rem;color:var(--bl70);line-height:1.6;
+  padding-left:.85rem;position:relative;}
+.fsrc li::before{content:'›';position:absolute;left:0;color:var(--cian);}
+
+/* NAV btns */
+.navbtns{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;padding:1.6rem 0 2.5rem;}
+.nb{display:inline-flex;align-items:center;gap:.5rem;padding:.66rem 1.45rem;
+  font-family:'Outfit',sans-serif;font-size:.7rem;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;text-decoration:none;
+  cursor:pointer;border:none;transition:all .22s;}
+.nb-p{background:var(--cian12);color:var(--cian);border:1px solid var(--cian25);}
+.nb-p:hover{background:rgba(0,212,255,.2);transform:translateY(-2px);}
+.nb-ac{background:var(--ac12);color:var(--acento3);border:1px solid var(--ac25);}
+.nb-ac:hover{background:rgba(124,58,237,.22);transform:translateY(-2px);}
+.nb-s{background:rgba(255,255,255,.05);color:var(--bl70);border:1px solid rgba(255,255,255,.12);}
+.nb-s:hover{background:rgba(255,255,255,.09);transform:translateY(-2px);}
+
+/* FOOTER */
+#creditos{background:rgba(2,15,30,.98);border-top:1px solid rgba(0,212,255,.15);
+  padding:3.5rem 5rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem;}
+.cb{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;
+  line-height:1.2;margin-bottom:.8rem;}
+.cb span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cd{font-size:.81rem;color:var(--bl40);line-height:1.7;max-width:300px;}
+.cc h4{font-family:'JetBrains Mono',monospace;font-size:.58rem;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;}
+.cc ul{list-style:none;display:flex;flex-direction:column;gap:.42rem;}
+.cc li{font-size:.77rem;color:var(--bl40);}
+.cc a{color:var(--bl40);text-decoration:none;transition:color .2s;}
+.cc a:hover{color:var(--cian);}
+.fbar{background:#010d18;padding:1rem 5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid rgba(255,255,255,.04);}
+.fbar p{font-family:'JetBrains Mono',monospace;font-size:.58rem;
+  color:rgba(255,255,255,.18);letter-spacing:.5px;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+
+/* DIVIDER */
+.div{height:1px;
+  background:linear-gradient(to right,transparent,rgba(0,212,255,.2),rgba(124,58,237,.2),transparent);
+  margin:0 5rem;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 1.2rem;}.nav-links{display:none;}
+  .hero-inner{grid-template-columns:1fr;padding:5.5rem 1.5rem 3rem;}
+  .hero-inner>div:last-child{display:none;}
+  .sbar{padding:1rem 1.5rem;}.swrap{padding:3rem 1.5rem 2rem;}
+  .mapa-layout,.cronica-layout{grid-template-columns:1fr;}
+  .informe-inner{grid-template-columns:1fr;gap:2rem;}
+  .autor-grid{grid-template-columns:1fr;gap:2.5rem;}
+  #autor,#informe,#creditos{padding:3rem 1.5rem;}
+  .fbar{flex-direction:column;gap:.6rem;padding:1rem 1.5rem;text-align:center;}
+  .div{margin:0 1.5rem;}
+  .dcards{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Colombia se ahoga en plástico</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#portada">Inicio</a></li>
+    <li><a href="#noticia">Noticia</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#cronica">Crónica</a></li>
+    <li><a href="#informe">Informe</a></li>
+    <li><a href="#autor">Autora</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════════════════════ PORTADA ════════════════════════════ -->
+<section id="portada">
+  <div class="hero-particles" id="hPart"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="h-tag">Proyecto Periodístico Transmedia · 2026</div>
+      <h1 class="h-title">Colombia<br>se <em>ahoga</em><br>en plástico</h1>
+      <p class="h-sub">Contaminación, biodiversidad y salud humana</p>
+      <p class="h-intro">"El plástico permanece unos minutos en nuestras manos, pero puede permanecer siglos en el ambiente. Cada año, miles de toneladas de residuos plásticos llegan a ríos, mares y ecosistemas colombianos, afectando especies, contaminando fuentes hídricas e ingresando a la cadena alimentaria humana."</p>
+      <div class="ficha">
+        <div class="frow"><span class="fk">Autora</span><span class="fv">Valentina Mantilla Parra</span></div>
+        <div class="frow"><span class="fk">Programa</span><span class="fv">Comunicación Social y Periodismo</span></div>
+        <div class="frow"><span class="fk">Institución</span><span class="fv">Corporación Universitaria Iberoamericana</span></div>
+        <div class="frow"><span class="fk">Asignatura</span><span class="fv">Periodismo Transmedia</span></div>
+        <div class="frow"><span class="fk">Año</span><span class="fv">2026</span></div>
+      </div>
+      <div class="ctas">
+        <a href="#noticia" class="cta cta-p">Ver noticia</a>
+        <a href="#podcast" class="cta cta-ac">Escuchar podcast</a>
+        <a href="#cronica" class="cta cta-o">Leer crónica</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="stats-grid">
+        <div class="sc rv">
+          <div class="sn">31K</div>
+          <div class="sl">Toneladas de plástico en ecosistemas acuáticos al año</div>
+          <div class="ss">NPAP Colombia, 2026</div>
+        </div>
+        <div class="sc rv">
+          <div class="sn">450t</div>
+          <div class="sl">Plástico que el Magdalena lleva al mar Caribe cada año</div>
+          <div class="ss">NPAP Colombia, 2026</div>
+        </div>
+        <div class="sc rv">
+          <div class="sn">52</div>
+          <div class="sl">Especies de peces con microplásticos documentadas en Colombia</div>
+          <div class="ss">NPAP Colombia, 2026</div>
+        </div>
+        <div class="sc rv">
+          <div class="sn">100%</div>
+          <div class="sl">Plásticos reutilizables o compostables — meta Colombia 2030</div>
+          <div class="ss">Ley 2232 de 2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-waves">
+    <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;">
+      <path d="M0 35 Q360 5 720 35 Q1080 65 1440 35 L1440 70 L0 70Z" fill="rgba(11,74,122,.15)"/>
+      <path d="M0 50 Q480 18 960 50 Q1200 65 1440 50 L1440 70 L0 70Z" fill="rgba(4,22,40,.5)"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════ NOTICIA ════════════════════════════ -->
+<div id="noticia">
+  <div class="sbar">
+    <span class="sbar-num">01 · Noticia en Video</span>
+    <span class="sbar-title">31.000 toneladas: Colombia frente a una emergencia ambiental</span>
+  </div>
+
+  <div class="swrap">
+    <div class="sint rv">
+      <div class="stag">Noticia</div>
+      <h2 class="stitle">La contaminación plástica ya amenaza los ecosistemas acuáticos de Colombia</h2>
+      <p class="sdesc">Cada año, cerca de 31.000 toneladas de plástico contaminan los ecosistemas acuáticos del país. Ríos, humedales, manglares y zonas costeras reciben residuos que afectan la biodiversidad y ponen en riesgo la salud ambiental. Esta noticia presenta las cifras más recientes, las zonas más afectadas y las advertencias de expertos sobre una problemática que sigue creciendo.</p>
+    </div>
+
+    <div class="dcards rv">
+      <div class="dc">
+        <div class="dcn">31K</div>
+        <div class="dcl">Ton. de plástico en ecosistemas acuáticos al año</div>
+        <div class="dcs">NPAP Colombia, 2026</div>
+      </div>
+      <div class="dc">
+        <div class="dcn">98K</div>
+        <div class="dcl">Ton. que contaminan los suelos anualmente</div>
+        <div class="dcs">NPAP Colombia, 2026</div>
+      </div>
+      <div class="dc">
+        <div class="dcn">202K</div>
+        <div class="dcl">Ton. quemadas al aire libre cada año</div>
+        <div class="dcs">NPAP Colombia, 2026</div>
+      </div>
+      <div class="dc">
+        <div class="dcn">31%</div>
+        <div class="dcl">De vertederos en emergencia o con menos de 3 años de vida útil</div>
+        <div class="dcs">NPAP Colombia, 2026</div>
+      </div>
+    </div>
+
+    <div class="rv">
+      <div style="border:1px solid rgba(0,212,255,.2);overflow:hidden;margin-bottom:1.4rem;">
+        <video controls preload="metadata" style="width:100%;display:block;max-height:600px;background:#000;">
+          <source src="noticia.mp4" type="video/mp4">
+        </video>
+        <div class="vbar">
+          <span class="vbadge">Noticia · Video</span>
+          <span class="vtitle">La contaminación plástica ya amenaza los ecosistemas acuáticos de Colombia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="infow rv">
+      <img src="infografia1.jpeg" alt="Colombia frente al desafío del plástico — datos sobre reciclaje, vertederos en riesgo y política ambiental">
+      <div class="infocap">
+        <span class="infotag">Infografía</span>
+        <span class="infodesc">Colombia frente al desafío del plástico: solo el 20% se recicla, el 31% de los vertederos está en emergencia y la meta para 2030 es que el 100% de los plásticos sea reutilizable o compostable</span>
+      </div>
+    </div>
+
+    <div class="infow rv">
+      <img src="linea_tiempo.jpeg" alt="Línea del tiempo — Historia de la ley y políticas sobre plásticos en Colombia 2010-2030">
+      <div class="infocap">
+        <span class="infotag">Línea del tiempo</span>
+        <span class="infodesc">Historia legislativa sobre plásticos en Colombia (2010–2030): del PNGIR hasta la Ley 2232 de 2022 y la meta de economía circular</span>
+      </div>
+    </div>
+
+    <div class="fsrc rv">
+      <div class="fsrc-title">Referencias</div>
+      <ul>
+        <li>NPAP Colombia. (2026). <em>Contaminación por plásticos y biodiversidad en Colombia: Caminos hacia la resiliencia ambiental y económica.</em> GPAP / WWF Colombia / Foro Económico Mundial.</li>
+        <li>Ministerio de Ambiente y Desarrollo Sostenible. (2022). <em>Ley 2232 de 2022.</em> Bogotá, Colombia.</li>
+        <li>Greenpeace Colombia. (2026). <em>¡Colombia sin plásticos! Firma para poner fin a la contaminación plástica que destruye nuestros océanos.</em> greenpeace.org/colombia</li>
+      </ul>
+    </div>
+
+    <div class="navbtns">
+      <a href="#portada" class="nb nb-s">Inicio</a>
+      <a href="#podcast" class="nb nb-p">Escuchar podcast</a>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- ════════════════════════════ PODCAST ════════════════════════════ -->
+<div id="podcast">
+  <div class="sbar">
+    <span class="sbar-num">02 · Podcast</span>
+    <span class="sbar-title">Reciclar no es suficiente</span>
+  </div>
+
+  <div class="swrap">
+    <div class="sint rv">
+      <div class="stag">Podcast de análisis</div>
+      <h2 class="stitle">Reciclar no es suficiente</h2>
+      <p class="ssub">¿Y si el problema no fuera el plástico?</p>
+      <p class="sdesc">Un episodio sobre los límites del reciclaje, la responsabilidad de las industrias y las transformaciones necesarias para enfrentar la crisis plástica en Colombia. Con Diana Pabón, investigadora en educación ambiental.</p>
+    </div>
+
+    <div class="pod-wrap rv">
+      <div class="pod-waves">
+        <div class="pb"></div><div class="pb"></div><div class="pb"></div><div class="pb"></div>
+        <div class="pb"></div><div class="pb"></div><div class="pb"></div><div class="pb"></div>
+      </div>
+      <div class="pod-ep">Episodio 1 · Periodismo Transmedia 2026</div>
+      <div class="pod-title">Reciclar no es suficiente</div>
+      <div class="pod-subtitle">con Diana Pabón — investigadora en educación ambiental</div>
+      <div style="position:relative;z-index:1;width:100%;max-width:700px;margin:0 auto;">
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/2SMjbZrzowp85G2thZwGu5?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="infow rv">
+      <img src="infografia2.jpeg" alt="Lo que le pasa a la vida dentro del río — impacto de microplásticos en bocachico, bagre y tilapia">
+      <div class="infocap">
+        <span class="infotag">Infografía</span>
+        <span class="infodesc">"Lo que le pasa a la vida dentro del río": los microplásticos en bocachico, bagre rayado y tilapia — 52 especies de peces afectadas en Colombia</span>
+      </div>
+    </div>
+
+    <div class="fsrc rv">
+      <div class="fsrc-title">Referencias</div>
+      <ul>
+        <li>NPAP Colombia. (2026). <em>Hoja de ruta de acción para los plásticos en Colombia.</em> GPAP / Foro Económico Mundial.</li>
+        <li>Ministerio de Ambiente y Desarrollo Sostenible. (s.f.). <em>Plásticos por la vida.</em></li>
+        <li>Ministerio de Ambiente y Desarrollo Sostenible. (2022). <em>Ley 2232 de 2022.</em></li>
+      </ul>
+    </div>
+
+    <div class="navbtns">
+      <a href="#portada" class="nb nb-s">Inicio</a>
+      <a href="#noticia" class="nb nb-s">Ver noticia</a>
+      <a href="#cronica" class="nb nb-ac">Leer crónica</a>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- ════════════════════════════ CRÓNICA VISUAL ════════════════════════════ -->
+<div id="cronica">
+  <div class="sbar">
+    <span class="sbar-num">03 · Crónica Visual</span>
+    <span class="sbar-title">El río que ya no es el mismo</span>
+  </div>
+
+  <div class="swrap">
+    <div class="sint rv">
+      <div class="stag">Crónica visual</div>
+      <h2 class="stitle">El río que ya no es el mismo</h2>
+      <p class="ssub">Así cambia un ecosistema cuando el plástico invade sus aguas</p>
+      <p class="sdesc">Nació en el corazón de los Andes y durante siglos ha conectado regiones, culturas y formas de vida. Hoy, el río Magdalena transporta toneladas de residuos hacia el mar Caribe y se ha convertido en uno de los principales testigos de la crisis plástica en Colombia.</p>
+    </div>
+
+    <!-- VIDEO VERTICAL CRÓNICA -->
+    <div class="rv">
+      <div class="vc">
+        <video controls preload="metadata">
+          <source src="cronica.mp4" type="video/mp4">
+        </video>
+        <div class="vbar">
+          <span class="vbadge">Crónica Visual · Río Magdalena</span>
+          <span class="vtitle">El río que ya no es el mismo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- texto + infografía 3 -->
+    <div class="cronica-layout rv">
+      <div class="cr-texto">
+        <h3>450 toneladas al año hacia el Caribe</h3>
+        <p>La macrocuenca Magdalena-Cauca alberga al 77% de la población del país y vierte aproximadamente 450 toneladas de residuos plásticos al mar Caribe cada año. Esta combinación convierte la cuenca en un punto crítico: alta concentración humana, alta generación de residuos, baja capacidad de gestión.</p>
+        <p>Los ríos Magdalena y Cauca transportan plásticos desde las grandes ciudades hacia el océano, comprometiendo páramos, bosques húmedos, humedales y ciénagas. La investigación documenta microplásticos en el bocachico, el bagre rayado y la tilapia: tres especies clave para la seguridad alimentaria de millones de colombianos.</p>
+      </div>
+      <div>
+        <div class="infow">
+          <img src="infografia3.png" alt="450 toneladas de plástico en perspectiva: 22 camiones, 18 contenedores, 75 elefantes, 9 piscinas olímpicas">
+          <div class="infocap">
+            <span class="infotag">Infografía</span>
+            <span class="infodesc">450 toneladas de plástico al año en el Magdalena: equivale a 22 camiones de carga, 18 contenedores marítimos o 9 piscinas olímpicas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mapa + datos cuencas -->
+    <div class="mapa-layout rv">
+      <div class="mapa-texto">
+        <h3>Las cinco cuencas en riesgo</h3>
+        <p>El estudio NPAP Colombia (2026) identifica las cinco principales macrocuencas del país según su nivel de riesgo por contaminación plástica.</p>
+        <div class="mapa-dato"><strong>Magdalena-Cauca:</strong> mayor vulnerabilidad. Alberga el 77% de la población y concentra la mayor presión de residuos. 330 comunidades con derechos territoriales afectadas.</div>
+        <div class="mapa-dato"><strong>Caribe:</strong> arrecifes, manglares y pastos marinos en riesgo. Solo un reciclador por cada 5.189 habitantes en San Andrés.</div>
+        <div class="mapa-dato ac"><strong>Pacífico:</strong> el 86% de los sitios de disposición final son deficientes o a cielo abierto en Chocó.</div>
+        <div class="mapa-dato ac"><strong>Orinoquía y Amazonía:</strong> zonas menos estudiadas pero con alta vulnerabilidad y comunidades étnicas altamente expuestas.</div>
+        <p style="font-size:.76rem;color:var(--bl40);margin-top:.8rem;">Fuente: IGAC, 1999 / NPAP Colombia, 2026</p>
+      </div>
+      <div>
+        <div class="infow">
+          <img src="mapa_cuencas.jpeg" alt="Mapa de Cuencas Hidrográficas de Colombia — IGAC 1999">
+          <div class="infocap">
+            <span class="infotag">Mapa</span>
+            <span class="infodesc">Cuencas Hidrográficas de Colombia — IGAC, 1999. Base territorial del análisis de riesgo por contaminación plástica</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fsrc rv">
+      <div class="fsrc-title">Referencias</div>
+      <ul>
+        <li>NPAP Colombia. (2026). <em>Contaminación por plásticos y biodiversidad en Colombia.</em> Análisis de macrocuencas y casos de estudio.</li>
+        <li>Meijer, L. J., et al. (2021). More than 1000 rivers account for 80% of global riverine plastic emissions. <em>Science Advances, 7(18).</em></li>
+        <li>Instituto Geográfico Agustín Codazzi (IGAC). (1999). <em>Cuencas Vertientes y Cuencas Hidrográficas de Colombia.</em></li>
+      </ul>
+    </div>
+
+    <div class="navbtns">
+      <a href="#portada" class="nb nb-s">Inicio</a>
+      <a href="#noticia" class="nb nb-s">Ver noticia</a>
+      <a href="#podcast" class="nb nb-s">Escuchar podcast</a>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- ════════════════════════════ INFORME COMPLETO ════════════════════════════ -->
+<section id="informe">
+  <div class="informe-inner">
+    <div class="rv">
+      <h2 class="informe-left h2" style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;line-height:1.1;margin-bottom:1rem;">
+        Ver el informe<br><em style="background:linear-gradient(135deg,#00d4ff,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal;">completo</em>
+      </h2>
+      <p style="font-size:.9rem;color:var(--bl70);line-height:1.8;margin-bottom:1.6rem;">Este proyecto está respaldado por el informe <strong style="color:var(--bl);">Contaminación por plásticos y biodiversidad en Colombia</strong> de NPAP Colombia (Abril 2026), publicado por el Global Plastic Action Partnership del Foro Económico Mundial y coordinado por WWF Colombia. El documento de 77 páginas analiza ecosistemas, especies, políticas y comunidades afectadas en todo el país.</p>
+      <div class="informe-meta">
+        <div class="im-row"><span class="im-k">Publicado</span><span class="im-v">Abril 2026</span></div>
+        <div class="im-row"><span class="im-k">Autores</span><span class="im-v">NPAP Colombia / WWF / Foro Económico Mundial</span></div>
+        <div class="im-row"><span class="im-k">Páginas</span><span class="im-v">77 páginas</span></div>
+      </div>
+      <a href="https://wwflac.awsassets.panda.org/downloads/contaminacion-por-plasticos-y-biodiversidad-en-colombia.pdf" target="_blank" class="informe-cta">
+        Acceder al informe
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+    <div class="rv">
+      <div class="informe-cover">
+        <div class="ic-logo">NPAP Colombia</div>
+        <div class="ic-title">Contaminación por plásticos y biodiversidad en Colombia</div>
+        <div class="ic-sub">Caminos hacia la resiliencia ambiental y económica</div>
+        <div class="ic-badge">Abril 2026 · 77 páginas</div>
+        <div style="margin-top:1rem;display:flex;flex-direction:column;gap:.5rem;text-align:left;width:100%;">
+          <div style="font-size:.75rem;color:rgba(255,255,255,.6);padding:.45rem .7rem;background:rgba(255,255,255,.07);border-left:2px solid var(--cian);">31.000 ton. de plástico en ecosistemas acuáticos</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.6);padding:.45rem .7rem;background:rgba(255,255,255,.07);border-left:2px solid var(--acento3);">52 especies de peces con microplásticos</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.6);padding:.45rem .7rem;background:rgba(255,255,255,.07);border-left:2px solid var(--cian);">5 macrocuencas analizadas</div>
+          <div style="font-size:.75rem;color:rgba(255,255,255,.6);padding:.45rem .7rem;background:rgba(255,255,255,.07);border-left:2px solid var(--acento3);">330 comunidades con derechos territoriales afectadas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ════════════════════════════ AUTORA ════════════════════════════ -->
+<section id="autor">
+  <div class="autor-grid">
+    <div class="rv">
+      <div class="autor-foto-wrap">
+        <img src="foto_autora.jpeg" alt="Valentina Mantilla Parra" class="autor-foto">
+        <div class="autor-foto-frame"></div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="autor-label">Sobre la autora</div>
+      <h2 class="autor-name">Valentina<br>Mantilla Parra</h2>
+      <p class="autor-bio">Tengo 22 años y soy estudiante de Comunicación Social y Periodismo en la Corporación Universitaria Iberoamericana, a punto de terminar mi carrera. Soy una persona apasionada por las causas sociales y el periodismo como herramienta de transformación.</p>
+      <p class="autor-bio">Me identifico como feminista, creo profundamente en el poder de las historias para visibilizar lo que el sistema prefiere ignorar. Amo leer, y esa pasión me llevó al periodismo: la convicción de que las palabras pueden cambiar realidades.</p>
+      <p class="autor-bio">Este proyecto nació de la urgencia de contar una crisis ambiental que afecta a todos pero que pocas veces se narra con la profundidad que merece.</p>
+      <div class="autor-tags">
+        <span class="tag c">Comunicación Social</span>
+        <span class="tag c">Periodismo Transmedia</span>
+        <span class="tag p">Causas sociales</span>
+        <span class="tag p">Feminismo</span>
+        <span class="tag">Iberoamericana · Bucaramanga</span>
+        <span class="tag">2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ FOOTER ════════════════════════════ -->
+<footer id="creditos">
+  <div>
+    <div class="cb">Colombia se<br>ahoga en <span>plástico</span></div>
+    <p class="cd">Proyecto periodístico transmedia universitario sobre la crisis de contaminación plástica en Colombia. Basado en el informe NPAP Colombia, Abril 2026.</p>
+  </div>
+  <div class="cc">
+    <h4>Contenidos</h4>
+    <ul>
+      <li><a href="#noticia">Noticia en video</a></li>
+      <li><a href="#podcast">Podcast</a></li>
+      <li><a href="#cronica">Crónica visual</a></li>
+      <li><a href="#informe">Informe NPAP</a></li>
+      <li><a href="#autor">Sobre la autora</a></li>
+    </ul>
+  </div>
+  <div class="cc">
+    <h4>Referencias clave</h4>
+    <ul>
+      <li>NPAP Colombia (2026)</li>
+      <li>WWF Colombia</li>
+      <li>Ley 2232 de 2022</li>
+      <li>IGAC — Cuencas hidrográficas</li>
+      <li>Greenpeace Colombia (2026)</li>
+      <li>Science Advances — Meijer et al. (2021)</li>
+    </ul>
+  </div>
+</footer>
+<div class="fbar">
+  <p>© 2026 Valentina Mantilla Parra · Corporación Universitaria Iberoamericana · Comunicación Social y Periodismo</p>
+  <div style="width:4px;height:4px;border-radius:50%;background:var(--cian);opacity:.4;"></div>
+  <p>Periodismo Transmedia · Bucaramanga, Colombia</p>
+</div>
+
+<script>
+// Partículas
+(function(){
+  const c=document.getElementById('hPart');
+  const cols=[
+    'rgba(0,212,255,OP)','rgba(124,58,237,OP)','rgba(168,85,247,OP)',
+    'rgba(41,168,224,OP)','rgba(192,132,252,OP)'
+  ];
+  for(let i=0;i<32;i++){
+    const el=document.createElement('div');el.className='pt';
+    const s=Math.random()*14+4;const isR=Math.random()>.55;
+    const o=(Math.random()*.09+.03).toFixed(2);
+    const col=cols[Math.floor(Math.random()*cols.length)].replace('OP',o);
+    el.style.cssText=`
+      width:${s}px;height:${isR?s*.35:s}px;
+      ${isR?'border-radius:2px;':'border-radius:50%;'}
+      background:${col};left:${45+Math.random()*55}%;--o:${o};
+      animation-duration:${Math.random()*13+8}s;
+      animation-delay:${Math.random()*-20}s;`;
+    c.appendChild(el);
+  }
+})();
+
+// Reveal
+const rvs=document.querySelectorAll('.rv');
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:.07});
+rvs.forEach(r=>obs.observe(r));
+
+// Nav active
+window.addEventListener('scroll',()=>{
+  const ids=['portada','noticia','podcast','cronica','informe','autor'];
+  let cur='';
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&scrollY>=el.offsetTop-80)cur=id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+},{passive:true});
+</script>
+</body>
+</html>
